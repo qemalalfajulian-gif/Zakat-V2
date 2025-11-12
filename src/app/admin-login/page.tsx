@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Building2, Loader2 } from 'lucide-react';
 import { useAuth, useUser } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useLoading } from '@/context/loading-provider';
@@ -66,6 +66,34 @@ export default function LoginPage() {
     // No need to set isLoggingIn to false here, as a redirect will happen.
   };
 
+  const handlePasswordReset = async () => {
+    if (!auth) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Layanan otentikasi tidak tersedia.' });
+      return;
+    }
+    if (!email) {
+      toast({ variant: 'destructive', title: 'Email Diperlukan', description: 'Silakan masukkan alamat email Anda terlebih dahulu.' });
+      return;
+    }
+    
+    setIsLoggingIn(true); // Reuse loading state
+    try {
+      await sendPasswordResetEmail(auth, email);
+      toast({
+        title: 'Email Terkirim',
+        description: `Link untuk mengatur ulang kata sandi telah dikirim ke ${email}.`,
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Mengirim Email',
+        description: 'Pastikan alamat email yang Anda masukkan benar dan coba lagi.',
+      });
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
   // Render nothing or a loader while checking auth state to prevent flicker
   if (isUserLoading || user) {
     return null;
@@ -107,6 +135,11 @@ export default function LoginPage() {
                         onChange={(e) => setPassword(e.target.value)}
                         disabled={isLoggingIn}
                     />
+                     <div className="text-right">
+                        <Button type="button" variant="link" className="p-0 h-auto text-xs" onClick={handlePasswordReset}>
+                            Lupa Kata Sandi?
+                        </Button>
+                    </div>
                 </div>
             </CardContent>
             <CardFooter>
