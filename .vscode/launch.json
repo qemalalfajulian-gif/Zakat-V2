@@ -7,13 +7,13 @@
       "request": "launch",
       "command": "npm run dev",
       "serverReadyAction": {
-        "pattern": "started server on .+, url: (https?://.+)",
-        "uriFormat": "%s",
+        "pattern": "✓ Ready in",
+        "uriFormat": "http://localhost:9002",
         "action": "openExternally"
       }
     },
     {
-      "name": "Next.js: Debug Client-Side",
+      "name": "Next.js: Debug Client-Side (Chrome)",
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:9002",
@@ -32,7 +32,7 @@
       "name": "Next.js: Full-Stack Debug",
       "configurations": [
         "Next.js: Debug Server-Side",
-        "Next.js: Debug Client-Side"
+        "Next.js: Debug Client-Side (Chrome)"
       ]
     }
   ]
