@@ -97,44 +97,47 @@ export default function PublicHomePage() {
     setter: React.Dispatch<React.SetStateAction<string>>;
   }) => {
     const options = [50000, 100000, 250000, 500000];
+    const customValue = !options.includes(Number(amount));
+
     return (
-      <Tabs defaultValue="custom" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-5 h-auto">
-          {options.map((opt) => (
-            <TabsTrigger
-              key={opt}
-              value={String(opt)}
-              onClick={() => setter(String(opt))}
-              className="text-xs sm:text-sm"
-            >
-              {new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-                notation: 'compact',
-              }).format(opt)}
-            </TabsTrigger>
-          ))}
-          <TabsTrigger value="custom">Lainnya</TabsTrigger>
-        </TabsList>
-        <TabsContent value={String(options[0])}></TabsContent>
-        <TabsContent value={String(options[1])}></TabsContent>
-        <TabsContent value={String(options[2])}></TabsContent>
-        <TabsContent value={String(options[3])}></TabsContent>
-        <TabsContent value="custom">
-          <Input
-            id="amount"
-            type="text"
-            placeholder="Rp 0"
-            value={formatCurrency(amount)}
-            onChange={(e) => handleAmountChange(e, setter)}
-            className="w-full text-lg h-12 mt-2 text-right font-semibold"
-          />
-        </TabsContent>
-      </Tabs>
+        <Tabs defaultValue={customValue ? "custom" : amount} className="w-full">
+            <TabsList className="grid w-full grid-cols-3 sm:grid-cols-5 h-auto flex-wrap">
+                {options.map((opt) => (
+                    <TabsTrigger
+                        key={opt}
+                        value={String(opt)}
+                        onClick={() => setter(String(opt))}
+                        className="text-xs sm:text-sm"
+                    >
+                        {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0, notation: 'compact' }).format(opt)}
+                    </TabsTrigger>
+                ))}
+                <TabsTrigger value="custom">Lainnya</TabsTrigger>
+            </TabsList>
+            <TabsContent value="custom" className="mt-2">
+                 <Input
+                    id="amount"
+                    type="text"
+                    placeholder="Rp 0"
+                    value={formatCurrency(amount)}
+                    onChange={(e) => handleAmountChange(e, setter)}
+                    className="w-full text-lg h-12 text-right font-semibold"
+                  />
+            </TabsContent>
+             {options.map(opt => (
+                <TabsContent key={opt} value={String(opt)} className="mt-2">
+                    <Input
+                      type="text"
+                      readOnly
+                      value={formatCurrency(amount)}
+                      className="w-full text-lg h-12 text-right font-semibold bg-muted/50"
+                    />
+                </TabsContent>
+            ))}
+        </Tabs>
     );
   };
+
 
   const ctaItems = [
     {
@@ -183,7 +186,7 @@ export default function PublicHomePage() {
 
   return (
         <div className="flex flex-col min-h-screen">
-          <section className="relative w-full py-20 md:py-32 lg:py-40">
+          <section className="relative w-full pt-20 pb-12 md:py-32 lg:py-40">
               <div className="absolute inset-0 -z-10">
                 {isLoading ? <Skeleton className='h-full w-full' /> : (
                     <Image
@@ -199,15 +202,15 @@ export default function PublicHomePage() {
               </div>
             <div className="container px-4 md:px-6">
               <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-                <div className="flex flex-col justify-center space-y-4">
+                <div className="flex flex-col justify-center space-y-4 text-center lg:text-left">
                   <div className="space-y-2">
-                    {isLoading ? <Skeleton className='h-12 w-full max-w-xl' /> : (
-                      <h1 className="text-3xl font-bold font-headline tracking-tighter sm:text-4xl md:text-5xl xl:text-6xl/none">
+                    {isLoading ? <Skeleton className='h-12 w-full max-w-xl mx-auto lg:mx-0' /> : (
+                      <h1 className="text-4xl font-bold font-headline tracking-tighter sm:text-5xl md:text-6xl">
                         {content.hero.mainTitle}
                       </h1>
                     )}
-                     {isLoading ? <Skeleton className='h-6 w-full max-w-lg mt-2' /> : (
-                      <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                     {isLoading ? <Skeleton className='h-6 w-full max-w-lg mt-2 mx-auto lg:mx-0' /> : (
+                      <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto lg:mx-0">
                         {content.hero.mainDescription}
                       </p>
                     )}
@@ -276,7 +279,7 @@ export default function PublicHomePage() {
                 </div>
               </div>
               <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:max-w-none mt-12">
-                <div className="grid gap-1 text-center">
+                <div className="grid gap-2 text-center items-start">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <ShieldCheck className="h-8 w-8 text-primary" />
                   </div>
@@ -286,7 +289,7 @@ export default function PublicHomePage() {
                     <Skeleton className='h-4 w-3/4 mx-auto' />
                   </> : <p className="text-sm text-muted-foreground">{content['why-us'].point1Description}</p>}
                 </div>
-                <div className="grid gap-1 text-center">
+                <div className="grid gap-2 text-center items-start">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <Target className="h-8 w-8 text-primary" />
                   </div>
@@ -296,7 +299,7 @@ export default function PublicHomePage() {
                     <Skeleton className='h-4 w-3/4 mx-auto' />
                   </> : <p className="text-sm text-muted-foreground">{content['why-us'].point2Description}</p>}
                 </div>
-                <div className="grid gap-1 text-center">
+                <div className="grid gap-2 text-center items-start">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                     <HandHeart className="h-8 w-8 text-primary" />
                   </div>
